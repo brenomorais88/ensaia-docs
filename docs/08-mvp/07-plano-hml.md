@@ -32,6 +32,8 @@ banco ou painel:
 
 ---
 
+O andamento de cada item fica em [Progresso em HML](08-progresso-hml.md).
+
 ## Ponto de partida (conferido em 17/12)
 
 | O quê | Estado |
@@ -77,7 +79,7 @@ Todas fechadas em 17/12 (ver [Decisões](06-decisoes.md)): sem trial, 30 sessõe
 - [ ] **1.2** Relatório com "Tentar de novo", sem perder a transcrição. Recarregar a página também gera o relatório.
 - [ ] **1.3** Encerrar com o que houver: relatório a partir de 2 respostas; abaixo disso a sessão volta para a cota.
 - [ ] **1.4** A sessão só conta quando a entrevista começa de fato (token de voz emitido), não quando é criada. Quem trava no microfone não perde sessão.
-- [ ] **1.5** Sessão parada há mais de 1 h vira abandonada e devolve a sessão, se não teve relatório.
+- [ ] **1.5** Sessão parada vira abandonada e devolve a sessão, se não teve relatório. Prazo: 25 min de entrevista + 5 min de folga para retomar (critérios da fase MVP-1).
 - [ ] **1.6** Erros do serviço de voz como mensagem amigável; a tela distingue "microfone bloqueado" de "não deu para retomar".
 - [ ] **1.7** Rate limit por pessoa. Hoje são 5 cadastros ou logins a cada 15 min, somando todo mundo.
 - [ ] **1.8** Serviço de voz não trava com duas sessões ao mesmo tempo.

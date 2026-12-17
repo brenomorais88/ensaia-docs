@@ -18,6 +18,7 @@ Feita a partir do código, com build, lint e testes rodados e revisão por um se
 | [Checklist de lançamento](05-checklist-lancamento.md) | O que conferir antes de ligar o anúncio |
 | [Decisões](06-decisoes.md) | D1 a D11, com recomendação e a resposta registrada |
 | [Plano para fechar em HML](07-plano-hml.md) | Etapas 0 a 8 até o produto ficar testável de ponta a ponta em HML |
+| [Progresso em HML](08-progresso-hml.md) | Status de cada item das etapas 0 a 8, com PRs e histórico |
 
 !!! note "Relação com o backlog único"
     As tarefas daqui são o plano priorizado do MVP. Pela convenção desta doc, o [backlog único](../07-backlog/backlog.md) continua sendo a lista de pendências; ao começar uma tarefa T##, registre-a lá também.
