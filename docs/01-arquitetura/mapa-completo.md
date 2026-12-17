@@ -103,6 +103,59 @@ sequenceDiagram
 ```
 
 
+### Depois da fase MVP-1 (em revisão, ainda não está no HML)
+
+Implementado em ensaia-back #19, ensaia-ia #10 e ensaia-web #20; critérios em
+`ensaia-back › specs/fase-mvp-1-criterios.md`. Quando esses PRs forem publicados, o diagrama
+acima é substituído por este.
+
+- A cota sai no **primeiro token de voz**, não na criação. Quem trava no microfone não perde sessão.
+- A sessão vale 25 min + 5 min de folga a partir do `started_at`. Dentro disso, cada novo token
+  só retoma, sem cobrar de novo. Fora disso, a Tentativa vira `abandonada` e a sessão volta para a
+  cota, exatamente uma vez (`tentativas.refunded_at`, `audit_log` `session.refunded`).
+- A conversa fica salva no navegador. Na retomada, o front reenvia os turnos em `turnosAnteriores`
+  e o entrevistador continua sem cumprimentar de novo.
+- Uma conexão por sessão (`4409` derruba a anterior) e token de uso único com validade de 2 min.
+- `/finish` só gera relatório de sessão `em_andamento` com 2 respostas ou mais; abaixo disso
+  devolve a sessão (422). Falha do avaliador mantém a sessão aberta para "Tentar de novo".
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Navegador
+  participant F as Next (BFF)
+  participant K as API Kotlin
+  participant DB as Postgres
+  participant P as Python (voz)
+  U->>F: criar tentativa
+  F->>K: POST /ensaios/:id/tentativas
+  K->>DB: gate + checa cota (não cobra) + insere "criada"
+  U->>U: getUserMedia (negou: nada é cobrado)
+  U->>F: emitirVoiceToken
+  F->>K: POST /tentativas/:id/voice-token
+  K->>DB: trava a linha; 1º token: cobra a cota, em_andamento, started_at
+  K-->>U: token (2 min) + startedAt + deadline
+  U->>P: WSS /interview + start {vaga, turnosAnteriores?}
+  P-->>U: pergunta (ou retomada sem cumprimentar)
+  loop cada resposta
+    U->>P: audio
+    P-->>U: próxima pergunta
+    U->>U: salva a conversa no localStorage
+  end
+  Note over U,P: queda ou refresh: novo voice-token dentro da janela (sem cobrar) e start com turnosAnteriores
+  U->>F: finalizarTentativa (conversa salva)
+  F->>K: POST /tentativas/:id/finish
+  alt menos de 2 respostas
+    K->>DB: abandonada + devolve a cota
+    K-->>U: 422 SESSAO_CURTA_DEMAIS
+  else avaliador falhou
+    K-->>U: 502, segue em_andamento (Tentar de novo)
+  else ok
+    K->>DB: veredito + concluida
+    K-->>U: relatório
+  end
+```
+
 ## Cadastro e cobrança (modelo atual: assinatura no cartão)
 
 O usuário nasce na hora do cadastro. A assinatura só nasce quando o webhook `CHECKOUT_PAID` chega. Enquanto não houver assinatura válida, o layout do app manda para `/selecionar-plano`.
@@ -439,9 +492,9 @@ Os pontos da arquitetura que hoje impedem uma sessão confiável em HML. Detalhe
 | Onde | Problema | Tarefa |
 |---|---|---|
 | Nginx / voz-hml | Subdomínio e bloco WebSocket do serviço de voz sem confirmação; voz nunca validada ponta a ponta | verificar V1, V2 |
-| Kotlin, rate limit | IP sempre do proxy: 5 cadastros ou logins a cada 15 min para todo mundo | T10 |
-| Sessão | Queda ou refresh perde a sessão; 409 no token aparece como erro de microfone | T05 |
-| Python | Chamadas síncronas travam o event loop; sem limite de turnos ou duração; token reaproveitável; `str(exc)` vai para o cliente | T21, T08, T17 |
+| Kotlin, rate limit | IP sempre do proxy: 5 cadastros ou logins a cada 15 min para todo mundo | T10 · corrigido na MVP-1 (em revisão) |
+| Sessão | Queda ou refresh perde a sessão; 409 no token aparece como erro de microfone | T05 · corrigido na MVP-1 (em revisão) |
+| Python | Chamadas síncronas travam o event loop; sem limite de turnos ou duração; token reaproveitável; `str(exc)` vai para o cliente | T21, T08, T17 · event loop, token e erros corrigidos na MVP-1 (em revisão); limite de turnos e duração na Etapa 2 |
 | Custo | `usageEvents` vazio: custo da conversa não é registrado | T17 |
 | Aprendizado | KBs e perguntas sugeridas são gerados mas não chegam à próxima entrevista | T29 |
 | EC2 | JVM + Python + Postgres em 1 GB, sem backup, HML ligado o tempo todo | V7, T19 |
