@@ -5,6 +5,26 @@
 D1 a D5 e D8 bloqueiam a implementação (D8 porque pode mudar a ordem do roadmap inteiro). Para cada uma: opções, minha recomendação e por quê.
 Escreva a resposta embaixo de cada item.
 
+
+## Respostas de 17/12/2026 (valem sobre as recomendações abaixo)
+
+| # | Decisão do Breno |
+|---|---|
+| D1 | **Cobrança recorrente**, com planos Mensal, Trimestral e Anual (o modelo de assinatura que já existe). Pix avulso de R$ 49 sai do escopo. |
+| D2 | **Entrevista e relatório em português.** Versão bilíngue fica para depois do MVP. |
+| D3 | **Nada é apagado nem escondido:** assinatura, trial, cadências, competências e múltiplos objetivos precisam funcionar no MVP. |
+| D4 | HML primeiro; PROD só depois de tudo validado e testado. |
+| D5 | Qualquer voz em português (a Camila, atual, serve). |
+| D6 | Currículo fora do MVP (recomendação aceita). |
+| D7 | Reembolso integral em 7 dias (recomendação aceita). |
+| D8 | Landing será construída, mas lançada junto com o MVP. Sem pré-venda. |
+| D9 | 6 a 8 perguntas, 15 a 20 min, teto de 25 min ou 20 turnos, apertar-pra-falar (recomendação aceita). |
+| D10 | Regra de contagem aceita. |
+| D11 | **Sem anúncio por enquanto:** fora do escopo. |
+| Créditos | Não expiram (como isso convive com a assinatura está em aberto). |
+| LangSmith | Ligado em HML se não houver custo; se houver, desligado, mas com outro jeito de ver os logs. |
+| AWS Budgets | Teto mantido em US$ 5; ajuste manual se necessário. |
+
 ---
 
 ## D1 · Como cobrar os R$ 49
