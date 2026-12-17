@@ -32,7 +32,7 @@ banco ou painel:
 
 ---
 
-O andamento de cada item fica em [Progresso em HML](08-progresso-hml.md).
+O andamento de cada item fica no doc de progresso, ver [Progresso em HML](08-progresso-hml.md).
 
 ## Ponto de partida (conferido em 17/12)
 
