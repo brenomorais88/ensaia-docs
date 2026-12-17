@@ -2,7 +2,10 @@
 
 <p class="verificado">Verificado em 2026-12-15 contra ensaia-back <code>6ea7376</code> (<code>fix/reconcile-past-due-desde-vencimento</code>), ensaia-web <code>9cefe1e</code> (<code>feature/regularizar-cobranca</code>) e ensaia-ia <code>e0dcf13</code> (<code>feature/fase-3-avaliador-multiagente</code>). Ambiente descrito: HML.</p>
 
-Auditoria do que falta para lançar o MVP: entrevista em inglês pra vaga gringa, R$ 49 por 3 simulações no Pix, teste de 30 dias com anúncio no Meta.
+!!! warning "Escopo mudou em 17/12/2026"
+    As [decisões de 17/12](06-decisoes.md) trocaram o escopo: assinatura recorrente (Mensal, Trimestral e Anual, cartão ou Pix) com pacotes avulsos, entrevista em português, todas as funções atuais mantidas e sem anúncio. O [plano para fechar em HML](07-plano-hml.md) já segue o escopo novo. As páginas da auditoria (resumo, backlog, roadmap, checklist) descrevem o escopo antigo (inglês, Pix de R$ 49, anúncio) e valem como registro e fonte de evidências.
+
+Auditoria feita em 15/12 para o escopo da época: entrevista em inglês pra vaga gringa, R$ 49 por 3 simulações no Pix, teste de 30 dias com anúncio no Meta.
 Feita a partir do código, com build, lint e testes rodados e revisão por um segundo agente.
 
 | Página | Conteúdo |
