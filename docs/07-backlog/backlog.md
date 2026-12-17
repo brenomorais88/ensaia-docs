@@ -57,7 +57,9 @@ Relatados em lote; na época só foram anotados.
 | `FEAT-04` | **Streak fixo em `7`.** `AppHeader` renderiza `StreakBadge` com `streakDias = 7` por padrão quando a navegação está ativa; não existe conceito de streak no backend. Exibe um número inventado. Decidir: definir o que conta como streak (e criar o dado) ou remover o selo | front, produto | 🔴 ✔ código | `ensaia-web › src/components/layout/AppHeader.tsx` |
 | `FEAT-05` | **Resíduos de mock no front:** `(app)/layout.tsx` ainda importa `listarObjetivos, USUARIO_ID` de `@/lib/mock-data`; `Step2ColarVaga.tsx` usa a lista estática `estilosEntrevistador` do mock. Verificar se o primeiro ainda é usado de fato | front | 🟡 ✔ código | idem |
 | `FEAT-06` | **Nota média, variação e sparkline no `/painel`.** Estavam bloqueadas por falta de endpoint agregado; agora existem `/objetivos/:id/competencias` e `/me/competencias`, e `painel/page.tsx` já usa `competencias`. Reconfirmar o que ainda falta | front | 🟡 | `ensaia-web › specs/pendencias-consolidadas.md` |
-| `FEAT-07` | **Pix/boleto.** O motivo original do Asaas (Pix) não é usado: o checkout é só cartão. Se entrar, implementar o handler de `PAYMENT_RECEIVED` | back | 🔴 | [ADR 0004](../01-arquitetura/adr/0004-asaas-em-vez-de-stripe.md) |
+| `FEAT-07` | **Pix/boleto.** O motivo original do Asaas (Pix) não é usado: o checkout é só cartão. **Pix entra no MVP** (decisão de 17/12, [plano de HML](../08-mvp/07-plano-hml.md), Etapa 4); boleto fica fora. Implementar o handler de `PAYMENT_RECEIVED` | back | 🔴 | [ADR 0004](../01-arquitetura/adr/0004-asaas-em-vez-de-stripe.md) |
+| `FEAT-08` | **Pacotes avulsos de sessões** (fora do MVP, decisão de 17/12). Vários pacotes, todos configuráveis (sessões e preço; ponto de partida 3 sessões por R$ 19); compráveis e usáveis sem assinatura; não expiram; consumo depois da cota do plano | back, front | 🔴 | [Decisões do MVP](../08-mvp/06-decisoes.md) |
+| `FEAT-09` | **Versão bilíngue** (entrevista em inglês), depois do MVP (decisão de 17/12) | ia, back, front | 🔴 | [Decisões do MVP](../08-mvp/06-decisoes.md) |
 
 ## 4. Dívida técnica
 

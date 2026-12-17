@@ -6,22 +6,22 @@
 banco ou painel:
 
 1. entrar pela landing;
-2. criar conta e começar o trial de 7 dias (cartão ou Pix);
+2. criar conta e assinar um plano (cartão ou Pix);
 3. fazer entrevistas em português que terminam sozinhas, com relatório útil;
 4. usar objetivos, ensaios e competências;
-5. virar assinante, comprar um pacote avulso, trocar de plano, cancelar.
+5. renovar, atrasar e regularizar, trocar de plano, cancelar.
 
 **O MVP, como decidido em 17/12:**
 
-- **Planos:** assinatura recorrente Mensal (R$ 39), Trimestral (R$ 99) e Anual (R$ 312), com trial de 7 dias.
+- **Planos:** assinatura recorrente Mensal (R$ 39), Trimestral (R$ 99) e Anual (R$ 312), **sem trial**.
 - **Pagamento:** cartão ou Pix.
-- **Sessões:** 30 por mês na assinatura, mais pacotes avulsos que não expiram.
+- **Sessões:** 30 por mês de calendário, em todos os planos.
 - **Idioma:** entrevista e relatório em português.
 - **Escopo do app:** todas as funções atuais continuam no ar (objetivos, competências, assinatura, LGPD).
 - **Landing:** lançada junto com o MVP.
 - **Sem anúncio.**
 
-**Fora deste plano:** PROD, versão bilíngue, anúncio e revisão jurídica final.
+**Fora deste plano:** PROD, versão bilíngue, anúncio, pacotes avulsos (vêm depois, configuráveis e com mais de uma opção) e revisão jurídica final.
 
 **Como cada item vira código:**
 
@@ -41,23 +41,16 @@ banco ou painel:
 | Assinatura no cartão com trial (checkout Asaas, webhook, reconciliação, cancelar, trocar cadência, regularizar) | ✅ existe; precisa de teste ponta a ponta no sandbox |
 | Objetivos, ensaios, competências, LGPD, esqueci senha, verificação de e-mail | ✅ existem; precisam de teste em HML |
 | Entrevista em português com voz Camila | ✅ existe; nunca testada do começo ao fim |
-| Pix na assinatura, pacotes avulsos | 🔴 não existem |
+| Pix na assinatura | 🔴 não existe |
+| Trial | ✅ existe; precisa ser desligado por configuração |
 | Preços | 💥 back cobra R$ 99,90 em tudo; `/precos` mostra R$ 39/33/26 |
 
 ---
 
 ## Etapa 0 · Decisões e acessos que faltam
 
-### 0.1 Decisões ainda abertas
-
-Assumo a recomendação de cada uma se você não disser o contrário.
-
-- [ ] **Pacote avulso:** quantas sessões e qual preço? Recomendo 3 sessões por R$ 19, no Pix e no cartão.
-- [ ] **Ordem de consumo:** recomendo gastar primeiro a cota do plano, depois o pacote.
-- [ ] **Pacote sem assinatura:** quem não assina (ou cancelou) pode comprar e usar pacote? Recomendo que sim, porque a pessoa pagou.
-- [ ] **Trial no Pix:** com Pix ninguém deixa um meio de pagamento guardado, então qualquer cadastro ganharia 7 dias e 30 sessões de graça. Recomendo limitar o trial a 2 sessões para todos (ou só para quem escolhe Pix).
-- [ ] **Cota dos planos longos:** trimestral e anual também com 30 por mês de calendário? Recomendo que sim, como o código já faz.
-- [ ] **Senioridade** no formulário da vaga (estava na definição original): recomendo manter, é barato.
+### 0.1 Decisões
+Todas fechadas em 17/12 (ver [Decisões](06-decisoes.md)): sem trial, 30 sessões por mês em todos os planos, cartão e Pix, senioridade no formulário, pacotes avulsos fora do MVP.
 
 ### 0.2 Acessos para conferir (só você)
 
@@ -82,7 +75,7 @@ Assumo a recomendação de cada uma se você não disser o contrário.
 
 - [ ] **1.1** Retomar depois de queda ou refresh. A transcrição fica salva turno a turno, um token novo é emitido para a sessão em andamento e o serviço de voz continua de onde parou.
 - [ ] **1.2** Relatório com "Tentar de novo", sem perder a transcrição. Recarregar a página também gera o relatório.
-- [ ] **1.3** Encerrar com o que houver: relatório a partir de 2 respostas; abaixo disso a sessão volta para a cota (ou para o pacote).
+- [ ] **1.3** Encerrar com o que houver: relatório a partir de 2 respostas; abaixo disso a sessão volta para a cota.
 - [ ] **1.4** A sessão só conta quando a entrevista começa de fato (token de voz emitido), não quando é criada. Quem trava no microfone não perde sessão.
 - [ ] **1.5** Sessão parada há mais de 1 h vira abandonada e devolve a sessão, se não teve relatório.
 - [ ] **1.6** Erros do serviço de voz como mensagem amigável; a tela distingue "microfone bloqueado" de "não deu para retomar".
@@ -127,46 +120,40 @@ Assumo a recomendação de cada uma se você não disser o contrário.
 
 ---
 
-## Etapa 4 · Assinatura, Pix e pacotes funcionando de ponta a ponta (repos: back, web)
+## Etapa 4 · Assinatura no cartão e no Pix, de ponta a ponta (repos: back, web)
 
-O que já existe precisa ser testado de verdade. O que falta é Pix e pacote avulso.
+O que já existe precisa ser testado de verdade. O que falta é Pix e desligar o trial.
 
 **Preços e planos**
 - [ ] **4.1** Preços novos no banco: Mensal R$ 39,00, Trimestral R$ 99,00, Anual R$ 312,00. Mesmo valor em `/precos`, `/selecionar-plano` e no checkout.
-- [ ] **4.2** Textos de trial corretos: "7 dias grátis" só para quem nunca assinou; ex-assinante vê "assinar".
+- [ ] **4.2** Trial desligado por configuração (`app_config`), sem apagar o código: depois do cadastro a pessoa escolhe o plano e paga; nenhum texto fala em dias grátis.
 
 **Pix na assinatura**
 - [ ] **4.3** Checkout com cartão **ou** Pix. Primeiro confirmar no sandbox se o Asaas Checkout aceita Pix em cobrança recorrente; se não aceitar, criar a assinatura Pix direto pela API do Asaas e mostrar o QR Code numa tela nossa.
 - [ ] **4.4** Tratar `PAYMENT_RECEIVED`, o evento que o Pix gera. Hoje só `PAYMENT_CONFIRMED` (cartão) ativa a assinatura.
 - [ ] **4.5** Renovação no Pix: a cada ciclo chega uma cobrança nova. E-mail com o link de pagamento e aviso no app; atraso cai no fluxo de regularização que já existe.
-- [ ] **4.6** Trial com Pix, conforme a decisão da Etapa 0.
 
 **Ciclo da assinatura**
-- [ ] **4.7** Gravar `current_period_start` e `current_period_end`. Hoje nunca são gravados, então uma renovação que falha sem webhook passa despercebida.
-- [ ] **4.8** Webhooks fora de ordem não podem desfazer um estado mais novo, por exemplo um cancelamento chegando depois de um pagamento.
-- [ ] **4.9** Testar no sandbox, um por um: trial → ativo, renovação, atraso → regularizar → ativo, trocar cadência, cancelar, recontratar.
+- [ ] **4.6** Gravar `current_period_start` e `current_period_end`. Hoje nunca são gravados, então uma renovação que falha sem webhook passa despercebida.
+- [ ] **4.7** Webhooks fora de ordem não podem desfazer um estado mais novo, por exemplo um cancelamento chegando depois de um pagamento.
+- [ ] **4.8** Quem pagou e o webhook nunca chegou não fica preso: a reconciliação passa a funcionar também antes de existir assinatura local.
+- [ ] **4.9** Testar no sandbox, um por um: assinar (cartão e Pix) → ativo, renovação, atraso → regularizar → ativo, trocar cadência, cancelar, recontratar.
 - [ ] **4.10** Corrigir o teste que falha na reconciliação (`BillingReconcileRouteTest`).
+- [ ] **4.11** Saldo de sessões do mês visível no painel e no perfil; ao esgotar, mensagem clara de quando a cota renova.
 
-**Pacotes avulsos**
-- [ ] **4.11** Comprar pacote (Pix ou cartão, cobrança única); valor e quantidade de sessões configuráveis no banco.
-- [ ] **4.12** Tabelas de compras e de movimentos de sessão; o webhook credita uma única vez, mesmo com evento duplicado.
-- [ ] **4.13** As sessões do pacote não expiram e são consumidas depois da cota do plano.
-- [ ] **4.14** A venda continua registrada mesmo se a conta for excluída; o job de limpeza não apaga quem comprou pacote.
-- [ ] **4.15** Telas: saldo (cota do mês + pacote) no painel e no perfil; botão "comprar mais sessões" quando a cota acabar.
+**Teste:** assinar no cartão e no Pix; renovar; atrasar e regularizar; trocar de plano; cancelar e recontratar; esgotar a cota.
 
-**Teste:** trial no cartão e no Pix; virar ativo; renovar; atrasar e regularizar; trocar de plano; cancelar; comprar pacote e usar depois de esgotar a cota.
-
-**Estimativa:** 22 a 36 h · **seu tempo:** 5 a 8 h.
+**Estimativa:** 14 a 24 h · **seu tempo:** 4 a 6 h.
 
 ---
 
 ## Etapa 5 · Landing, regras e acabamento (repo: web)
 
-- [ ] **5.1** Landing em `/`: o que é, como funciona em 3 passos, exemplo real de relatório, planos e preços, trial de 7 dias, perguntas frequentes e botão de criar conta. Fica pronta em HML e vai ao ar junto com o MVP.
+- [ ] **5.1** Landing em `/`: o que é, como funciona em 3 passos, exemplo real de relatório, planos e preços, perguntas frequentes e botão de criar conta. Fica pronta em HML e vai ao ar junto com o MVP.
 - [ ] **5.2** `/precos` vira uma seção da landing ou uma página com os mesmos valores do back.
 - [ ] **5.3** Restos de mock fora do código (a navegação hoje decide com dados de mock); `/dev/preview` fora do build. Nenhuma função é escondida.
 - [ ] **5.4** Termos de uso, privacidade (voz processada e não guardada; OpenAI, AWS e LangSmith como operadores fora do Brasil; direitos do titular) e reembolso de 7 dias. Rodapé com razão social, CNPJ e contato. Checkbox no cadastro que fica registrado. Rascunho meu, revisão sua.
-- [ ] **5.5** Corrigir o texto do cadastro ("o primeiro ensaio é de graça" vira a regra real do trial).
+- [ ] **5.5** Corrigir o texto do cadastro: tirar "o primeiro ensaio é de graça" e qualquer menção a trial.
 - [ ] **5.6** Contato de suporte (e-mail e WhatsApp) no rodapé, no erro da entrevista e no relatório.
 - [ ] **5.7** Celular: Safari no iPhone (liberar o áudio no clique de "Começar") e Chrome no Android; instruções de microfone por plataforma.
 
@@ -180,8 +167,8 @@ O que já existe precisa ser testado de verdade. O que falta é Pix e pacote avu
 
 Sem anúncio, então nada de Pixel. Só o suficiente para você ver o que acontece com quem entra.
 
-- [ ] **6.1** Eventos no banco: cadastro, trial iniciado, assinatura ativa, pacote comprado, sessão iniciada, sessão concluída (com o número da sessão).
-- [ ] **6.2** Consulta pronta do funil (cadastro → trial → 1ª sessão → 2ª sessão → pagou), sem contar as contas internas.
+- [ ] **6.1** Eventos no banco: cadastro, checkout iniciado, assinatura ativa, sessão iniciada, sessão concluída (com o número da sessão).
+- [ ] **6.2** Consulta pronta do funil (cadastro → checkout → assinou → 1ª sessão → 2ª sessão → renovou), sem contar as contas internas.
 - [ ] **6.3** Marcar as suas contas e as de teste como internas.
 
 **Estimativa:** 3 a 6 h · **seu tempo:** 1 h.
@@ -218,7 +205,7 @@ No iPhone, no Android e no computador. Se algum passo exigir terminal, banco ou 
 |---|---|---|
 | 1 | Abrir `hml.ensaia.ia.br` | Landing rápida, com planos e preços certos |
 | 2 | Criar conta | Sem "muitas tentativas"; checkbox de consentimento; e-mail de verificação chega e o link funciona |
-| 3 | Começar o trial no cartão (sandbox) | Volta para o app com o trial ativo |
+| 3 | Assinar o Mensal no cartão (sandbox) | Volta para o app com a assinatura ativa; nenhum texto fala em trial |
 | 4 | Criar objetivo e vaga | Cargo, empresa, descrição, senioridade e estilo |
 | 5 | Liberar o microfone | Instrução clara; se negar, nenhuma sessão é gasta |
 | 6 | Fazer a entrevista | Em português, termina sozinha com despedida, sem demora entre as perguntas |
@@ -226,10 +213,10 @@ No iPhone, no Android e no computador. Se algum passo exigir terminal, banco ou 
 | 8 | Receber o relatório | Em menos de 1 min, com análise por pergunta e prioridades |
 | 9 | 2ª sessão do mesmo objetivo | O entrevistador explora o que foi fraco na 1ª |
 | 10 | Ver competências | Notas e evolução das duas sessões |
-| 11 | Repetir com outra conta usando Pix | Trial conforme a regra; pagar o Pix no sandbox ativa a assinatura |
+| 11 | Repetir com outra conta usando Pix | Pagar o Pix no sandbox ativa a assinatura |
 | 12 | Simular renovação, atraso e regularização | Fluxo de regularizar funciona e libera o acesso |
 | 13 | Trocar de plano e cancelar | Estado e textos corretos no perfil |
-| 14 | Esgotar a cota e comprar pacote | Saldo do pacote aparece e é usado |
+| 14 | Esgotar a cota do mês | Mensagem clara de quando renova; nenhuma sessão nova até lá |
 | 15 | Exportar dados e excluir conta | Funciona; a venda continua registrada |
 | 16 | Esqueci a senha | E-mail chega, redefine e entra |
 | 17 | Funil, custo e logs | Funil mostra as duas contas; custo por sessão registrado; dá para ver os traces no LangSmith e os logs sem SSH |
@@ -246,19 +233,19 @@ No iPhone, no Android e no computador. Se algum passo exigir terminal, banco ou 
 | 1 · Sessão não se perde | 12 a 20 h | 3 a 5 h |
 | 2 · Roteiro e fim | 8 a 14 h | 3 a 5 h |
 | 3 · Relatório | 12 a 20 h | 5 a 8 h |
-| 4 · Assinatura, Pix e pacotes | 22 a 36 h | 5 a 8 h |
+| 4 · Assinatura no cartão e no Pix | 14 a 24 h | 4 a 6 h |
 | 5 · Landing, regras e acabamento | 18 a 28 h | 5 a 8 h |
 | 6 · Funil mínimo | 3 a 6 h | 1 h |
 | 7 · Custo, logs, operação e infra | 10 a 16 h | 2 a 4 h |
 | 8 · Teste de aceitação | n/a | 4 a 6 h |
-| **Total** | **85 a 140 h** | **30 a 49 h** |
+| **Total** | **77 a 128 h** | **29 a 47 h** |
 
 ## Ordem
 
 ```mermaid
 flowchart LR
   E0["0 · Decisões e acessos"] --> E1["1 · Sessão não se perde"]
-  E0 --> E4["4 · Assinatura, Pix e pacotes"]
+  E0 --> E4["4 · Assinatura no cartão e no Pix"]
   E1 --> E2["2 · Roteiro e fim"]
   E2 --> E3["3 · Relatório"]
   E3 --> E5["5 · Landing, regras e acabamento"]

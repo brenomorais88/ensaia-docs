@@ -21,7 +21,12 @@ Escreva a resposta embaixo de cada item.
 | D9 | 6 a 8 perguntas, 15 a 20 min, teto de 25 min ou 20 turnos, apertar-pra-falar (recomendação aceita). |
 | D10 | Regra de contagem aceita. |
 | D11 | **Sem anúncio por enquanto:** fora do escopo. |
-| Créditos | Não expiram (como isso convive com a assinatura está em aberto). |
+| Créditos | Assinatura dá 30 sessões por mês de calendário em todos os planos; pacotes avulsos somam sessões que não expiram. |
+| Pacotes avulsos | **Fora do MVP.** Quando vierem: vários pacotes, todos configuráveis (sessões e preço); ponto de partida 3 sessões por R$ 19; podem ser comprados e usados sem assinatura; consumo depois da cota do plano (primeiro o que expira). |
+| Trial | **Sem trial no MVP**, nem no cartão nem no Pix. O código do trial fica, desligado por configuração. |
+| Pagamento | Cartão e Pix na assinatura. |
+| Preços | Mensal R$ 39, Trimestral R$ 99, Anual R$ 312 (os valores de `/precos`). |
+| Senioridade | Campo mantido no formulário da vaga. |
 | LangSmith | Ligado em HML se não houver custo; se houver, desligado, mas com outro jeito de ver os logs. |
 | AWS Budgets | Teto mantido em US$ 5; ajuste manual se necessário. |
 
