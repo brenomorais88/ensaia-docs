@@ -40,9 +40,12 @@ flowchart LR
     subgraph EXT["Serviços externos"]
         ASAAS["Asaas<br/>cobrança"]
         RESEND["Resend<br/>e-mail"]
-        OPENAI["OpenAI<br/>Whisper + gpt-5-nano"]
+        OPENAI["OpenAI<br/>Whisper + gpt-6-luna"]
         POLLY["Amazon Polly<br/>TTS"]
         LS["LangSmith<br/>traces"]
+        CW["CloudWatch Logs<br/>API e voz, 7 dias"]
+        S3["S3<br/>backup diário, 14 dias"]
+        GH["GitHub Actions<br/>monitor de saúde"]
     end
 
     U -->|HTTPS| FRONT
@@ -55,9 +58,14 @@ flowchart LR
     BACK -->|API| ASAAS
     ASAAS -->|"webhook<br/>asaas-access-token"| BACK
     BACK -->|API| RESEND
+    IA -->|"GET contexto-entrevista<br/>POST uso-voz"| BACK
     IA --> OPENAI
     IA --> POLLY
     IA -.-> LS
+    BACK -.->|logs| CW
+    IA -.->|logs| CW
+    DB -.->|"pg_dump 23h30"| S3
+    GH -.->|"GET /health a cada 15 min"| NGINX
 ```
 
 O desenho da AWS (EC2, Route 53, IAM, Polly, etc.) com os ícones oficiais está em

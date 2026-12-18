@@ -89,6 +89,7 @@ nav:
       - 05-design-system/index.md
   - Operação:
       - 06-operacao/index.md
+      - Runbook de HML: 06-operacao/hml.md
   - Backlog:
       - 07-backlog/index.md
       - Backlog único: 07-backlog/backlog.md
