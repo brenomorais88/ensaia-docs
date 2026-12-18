@@ -35,8 +35,8 @@ Para uma sessão, filtre pelo id da Tentativa. Os logs não têm e-mail completo
 token, transcrição nem fala do entrevistador (há teste para isso nos dois serviços). O banco
 continua no `docker logs ensaia-hml-db`.
 
-Os passos do entrevistador e do avaliador também ficam no **LangSmith** (projeto `ensaia-hml`),
-com o id da Tentativa em `metadata.tentativa_id`. Esses traces têm a transcrição: a retenção é curta.
+Os passos do entrevistador e do avaliador também ficam no **LangSmith** (projeto `ensaia-ia`),
+com o id da Tentativa em `metadata.tentativa_id`. Esses traces têm a transcrição; a retenção do plano gratuito é de 14 dias.
 
 ## E-mails para o dono do produto
 
