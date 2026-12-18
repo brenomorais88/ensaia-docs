@@ -1,0 +1,105 @@
+site_name: Ensa.ia — Documentação
+site_description: Documentação técnica do Ensa.ia (front, back, IA, arquitetura, design system e backlog).
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search:
+      lang: pt
+
+nav:
+  - Início: index.md
+  - Como manter esta doc: convencoes.md
+  - Visão do produto:
+      - 00-visao/index.md
+  - Arquitetura:
+      - 01-arquitetura/index.md
+      - Visão geral: 01-arquitetura/visao-geral.md
+      - Fluxos (diagramas): 01-arquitetura/fluxos.md
+      - Infraestrutura AWS: 01-arquitetura/aws.md
+      - Mapa completo (serviços, telas, BFF, banco): 01-arquitetura/mapa-completo.md
+      - Decisões (ADRs):
+          - 01-arquitetura/adr/index.md
+          - "0001 · Voz em cascata": 01-arquitetura/adr/0001-voz-em-cascata.md
+          - "0002 · Serviço Python separado": 01-arquitetura/adr/0002-servico-python-separado.md
+          - "0003 · Token de voz efêmero": 01-arquitetura/adr/0003-token-de-voz-efemero.md
+          - "0004 · Asaas em vez de Stripe": 01-arquitetura/adr/0004-asaas-em-vez-de-stripe.md
+          - "0005 · Asaas Checkout": 01-arquitetura/adr/0005-asaas-checkout-hospedado.md
+          - "0006 · Cadastro síncrono": 01-arquitetura/adr/0006-cadastro-sincrono.md
+          - "0007 · Auth própria no Kotlin": 01-arquitetura/adr/0007-auth-propria-no-kotlin.md
+          - "0008 · Config no banco": 01-arquitetura/adr/0008-config-no-banco.md
+          - "0009 · Competências e KBs": 01-arquitetura/adr/0009-competencias-e-kbs.md
+          - "0010 · Infra HML": 01-arquitetura/adr/0010-infra-hml-ec2.md
+          - "0011 · GitFlow e SDD": 01-arquitetura/adr/0011-gitflow-e-sdd.md
+          - "0012 · Imagens no GHCR": 01-arquitetura/adr/0012-imagens-no-ghcr.md
+          - Template: 01-arquitetura/adr/template.md
+  - Front:
+      - 02-front/index.md
+  - Back:
+      - 03-back/index.md
+      - Endpoints: 03-back/endpoints.md
+      - Modelos: 03-back/modelos.md
+      - Tabelas: 03-back/tabelas.md
+  - IA:
+      - 04-ia/index.md
+  - Design system:
+      - 05-design-system/index.md
+  - Operação:
+      - 06-operacao/index.md
+  - Backlog:
+      - 07-backlog/index.md
+      - Backlog único: 07-backlog/backlog.md
+  - Auditoria do MVP:
+      - 08-mvp/index.md
+      - Resumo: 08-mvp/00-resumo.md
+      - Estado atual: 08-mvp/01-estado-atual.md
+      - Jornada e falhas: 08-mvp/02-jornada.md
+      - Backlog do MVP: 08-mvp/03-backlog.md
+      - Roadmap: 08-mvp/04-roadmap.md
+      - Checklist de lançamento: 08-mvp/05-checklist-lancamento.md
+      - Decisões: 08-mvp/06-decisoes.md
+      - Plano para fechar em HML: 08-mvp/07-plano-hml.md
+      - Progresso em HML: 08-mvp/08-progresso-hml.md

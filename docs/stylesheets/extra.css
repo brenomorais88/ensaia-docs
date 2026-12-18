@@ -1,0 +1,37 @@
+/* Paleta da marca Ensa.ia (assets/logo/readme.md): terracota #C15B3D, coral #F0876B. */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #c15b3d;
+  --md-primary-fg-color--light: #f0876b;
+  --md-primary-fg-color--dark: #a94a2e;
+  --md-accent-fg-color: #c15b3d;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #c15b3d;
+  --md-primary-fg-color--light: #f0876b;
+  --md-primary-fg-color--dark: #a94a2e;
+  --md-accent-fg-color: #f0876b;
+}
+
+/* Tabelas largas (endpoints, tabelas do banco) ocupam a largura toda. */
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  font-size: 0.72rem;
+}
+
+/* Diagramas SVG gerados (tools/) respeitam a largura da página. */
+.md-typeset img.diagrama {
+  width: 100%;
+  height: auto;
+}
+
+/* Selo de "verificado em" no topo dos documentos. */
+.md-typeset .verificado {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+  border-left: 3px solid var(--md-primary-fg-color);
+  padding-left: 0.6rem;
+  margin-bottom: 1.2rem;
+}
